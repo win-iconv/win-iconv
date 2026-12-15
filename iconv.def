@@ -8,6 +8,7 @@ EXPORTS
   libiconv_open=iconv_open
   libiconv_close=iconv_close
   libiconvctl=iconvctl
+  win_iconv_errno
 ;; libiconv-1.11.dll
 ;; TODO for binary compatibility
 ;  _libiconv_version @1

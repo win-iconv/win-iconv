@@ -830,6 +830,12 @@ iconv(iconv_t _cd, const char **inbuf, size_t *inbytesleft, char **outbuf, size_
     return r;
 }
 
+int
+win_iconv_errno(void)
+{
+    return errno;
+}
+
 static int
 win_iconv_open(rec_iconv_t *cd, const char *tocode, const char *fromcode)
 {
