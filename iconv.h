@@ -41,6 +41,14 @@ extern "C" {
 	@returns The iconv function returns the number of characters converted in a nonreversible way during this call; reversible conversions are not counted. In case of error, it sets errno and returns (size_t)-1.
 	*/
 	size_t iconv(iconv_t cd, WINICONV_CONST char **inbuf, size_t *inbytesleft, char **outbuf, size_t *outbytesleft);
+
+	/**
+	@brief Get the error code from the win-iconv C runtime.
+	@details Use this when the application and the library have separate C runtimes.
+	Call on the same thread immediately after iconv_open(), iconv(), or iconv_close() fails.
+	@return The library's errno value for the calling thread.
+	*/
+	int win_iconv_errno(void);
 	
 #define libiconv_open iconv_open
 #define libiconv_close iconv_close
